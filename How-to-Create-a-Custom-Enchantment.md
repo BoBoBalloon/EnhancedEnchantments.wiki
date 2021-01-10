@@ -25,9 +25,9 @@ Let's break it down for each parameters:
 
 [maxLevel](https://docs.oracle.com/javase/7/docs/api/java/lang/Integer.html) - the maximum level of your enchantment
 
-[tier](https://boboballoon.github.io/EnhancedEnchantments/me/boboballoon/enhancedenchantments/enchantment/EnchantmentTier.html) - the tier of the enchantment
+[tier](https://boboballoon.github.io/EnhancedEnchantments/apidocs/me/boboballoon/enhancedenchantments/enchantment/EnchantmentTier.html) - the tier of the enchantment
 
-[trigger](https://boboballoon.github.io/EnhancedEnchantments/me/boboballoon/enhancedenchantments/enchantment/EnchantmentTrigger.html) - the type of event that activates your enchantment
+[trigger](https://boboballoon.github.io/EnhancedEnchantments/apidocs/me/boboballoon/enhancedenchantments/enchantment/EnchantmentTrigger.html) - the type of event that activates your enchantment
 
 [description](https://docs.oracle.com/javase/8/docs/api/java/util/List.html) - a description of your enchantment
 
@@ -49,7 +49,7 @@ Now we have most of it done, but we still haven't made the code that runs when o
 
 [event](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/Event.html) - the spigot event that was trigger (if you cast it to the right event you can grab all the info from it you want)
 
-[enchantment](https://boboballoon.github.io/EnhancedEnchantments/me/boboballoon/enhancedenchantments/enchantment/ActiveEnchantment.html) - the enchantment on an item that was responsible for the trigger
+[enchantment](https://boboballoon.github.io/EnhancedEnchantments/apidocs/me/boboballoon/enhancedenchantments/enchantment/ActiveEnchantment.html) - the enchantment on an item that was responsible for the trigger
 
 Now lets see it in action:
 
