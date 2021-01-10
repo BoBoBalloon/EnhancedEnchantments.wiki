@@ -1,1 +1,101 @@
-testing
+So first things first, decide what type of enchantment you want to make and what type of item it will be applied to, once you do, look at the javadocs to see what class to use, in this case im going to make a chestplate enchantment called _Ultra Thorns_.
+
+For that we are gonna need to do something a little like this:
+
+    public class UltraThorns extends ArmorEnchantment {}
+
+Now our IDE is gonna tell us we have some errors, reason being we need to write the constructor and implement a method, now it should look a little something like this:
+
+    public class UltraThorns extends ArmorEnchantment {
+        public UltraThorns(String name, int maxLevel, EnchantmentTier tier, ArmorEnchantmentTrigger trigger, List<String> description) {
+            super(name, maxLevel, tier, trigger, description);
+        }
+
+        @Override
+        public void effect(Event event, ActiveEnchantment enchantment) {
+       
+        }
+    }
+
+Now we have a good starting point, but we need to hard code these enchantments in, meaning having those parameters on our constructor is a bad idea, lets fix that!
+
+Lets break it down for each parameters:
+name - the name of the enchantment you want to make
+maxLevel - the maximum level of your enchantment
+tier - the tier of the enchantment
+trigger - the type of event that activates your enchantment
+description - a description of your enchantment
+
+Now I made my values, but you can really do whatever you want at this point:
+
+    public class UltraThorns extends ArmorEnchantment {
+        public UltraThorns() {
+            super("Ultra Thorns", 1, EnchantmentTier.MYTHIC, ArmorEnchantmentTrigger.ON_DAMAGE_TAKEN, Collections.singletonList("Insta kill attacker when 
+    hit"));
+        }
+
+        @Override
+        public void effect(Event event, ActiveEnchantment enchantment) {
+        
+        }
+    }
+
+Now we have most of it done, but we still havent made the code that runs when our enchantment has been triggered, thats what the **effect** method is for, it has two parameters given to it that you can use however you want, lets see them:
+
+event - the spigot event that was trigger (if you cast it to the right event you can grab all the info from it you want)
+enchantment - the enchantment on an item that was responsible for the trigger
+
+Now lets see it in action:
+
+    public class UltraThorns extends ArmorEnchantment {
+        public UltraThorns() {
+            super("Ultra Thorns", 1, EnchantmentTier.MYTHIC, ArmorEnchantmentTrigger.ON_DAMAGE_TAKEN, Collections.singletonList("Insta kill attacker when 
+    hit"));
+        }
+
+        @Override
+        public void effect(Event event, ActiveEnchantment enchantment) {
+            if (!(event instanceof EntityDamageByEntityEvent)) {
+                return;
+            }
+
+            EntityDamageByEntityEvent damage = (EntityDamageByEntityEvent) event;
+
+            if (!(damage.getDamager() instanceof LivingEntity)) {
+                return;
+            }
+
+            LivingEntity entity = (LivingEntity) damage.getDamager();
+            entity.setHealth(0);
+        }
+    }
+
+Lets review whats going on here:
+
+    if (!(event instanceof EntityDamageByEntityEvent)) {
+        return;
+    }
+
+The event thats triggered is [EntityDamageEvent](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/entity/EntityDamageEvent.html), so to check if it is really anthor entity damaging them, we need to use the **instanceof keyword**, this will allow us to check if the [EntityDamageEvent](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/entity/EntityDamageEvent.html) is an instance of [EntityDamageByEntityEvent](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/entity/EntityDamageByEntityEvent.html), and if its not, stop the code right there.
+
+    EntityDamageByEntityEvent damage = (EntityDamageByEntityEvent) event;
+
+    if (!(damage.getDamager() instanceof LivingEntity)) {
+        return;
+    }
+
+This next part casts the event to [EntityDamageByEntityEvent](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/entity/EntityDamageByEntityEvent.html) so we can use its methods, than we check if the damager of this event is an intanceof a [LivingEntity](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/LivingEntity.html), if its not, stop the code right there.
+
+    LivingEntity entity = (LivingEntity) damage.getDamager();
+    entity.setHealth(0);
+
+This last part is very easy, we just cast the damager to [LivingEntity](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/LivingEntity.html), and set its health to zero, killing it.
+
+Now that we have our enchantment all we have to do is register it, do it like so _**inside of our onEnable method**_:
+
+    @Override
+    public void onEnable() {
+        EnhancedEnchantmentsAPI.getEnchantmentManager().registerEnchantments(new UltraThorns());
+    }
+
+And boom, we did it!
