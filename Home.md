@@ -2,4 +2,4 @@ Hello, my name is BoBoBalloon, I am a java developer that wanted to kill some ti
 
 First make this plugin a dependency to your plugin, I don't care how you do it, just do it xD (quite helpful right?)
 
-Link to the plugin javadocs [here](https://boboballoon.github.io/EnhancedEnchantments/index.html)
+Link to the plugin javadocs [here](https://boboballoon.github.io/EnhancedEnchantments/apidocs/index.html)
