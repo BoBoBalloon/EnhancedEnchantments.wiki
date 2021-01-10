@@ -2,11 +2,11 @@ So first things first, decide what type of enchantment you want to make and what
 
 For that we are gonna need to do something a little like this:
 
-    public class UltraThorns extends ArmorEnchantment {}
+    public class UltraThorns extends ChestplateEnchantment {}
 
 Now our IDE is gonna tell us we have some errors, reason being we need to write the constructor and implement a method, now it should look a little something like this:
 
-    public class UltraThorns extends ArmorEnchantment {
+    public class UltraThorns extends ChestplateEnchantment {
         public UltraThorns(String name, int maxLevel, EnchantmentTier tier, ArmorEnchantmentTrigger trigger, List<String> description) {
             super(name, maxLevel, tier, trigger, description);
         }
@@ -33,7 +33,7 @@ Let's break it down for each parameters:
 
 Now I made my values, but you can really do whatever you want at this point:
 
-    public class UltraThorns extends ArmorEnchantment {
+    public class UltraThorns extends ChestplateEnchantment {
         public UltraThorns() {
             super("Ultra Thorns", 1, EnchantmentTier.MYTHIC, ArmorEnchantmentTrigger.ON_DAMAGE_TAKEN, Collections.singletonList("Insta kill attacker when 
     hit"));
@@ -53,7 +53,7 @@ Now we have most of it done, but we still haven't made the code that runs when o
 
 Now lets see it in action:
 
-    public class UltraThorns extends ArmorEnchantment {
+    public class UltraThorns extends ChestplateEnchantment {
         public UltraThorns() {
             super("Ultra Thorns", 1, EnchantmentTier.MYTHIC, ArmorEnchantmentTrigger.ON_DAMAGE_TAKEN, Collections.singletonList("Insta kill attacker when 
     hit"));
