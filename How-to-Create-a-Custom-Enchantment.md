@@ -1,4 +1,4 @@
-So first things first, decide what type of enchantment you want to make and what type of item it will be applied to, once you do, look at the javadocs to see what class to use, in this case i'm going to make a chestplate enchantment called _Ultra Thorns_.
+So first things first, decide what type of enchantment you want to make and what type of item it will be applied to, once you do, look at the [javadocs](https://boboballoon.github.io/EnhancedEnchantments/apidocs/index.html) to see what class to use, in this case i'm going to make a chestplate enchantment called _Ultra Thorns_.
 
 For that we are gonna need to do something a little like this:
 
@@ -47,7 +47,7 @@ Now I made my values, but you can really do whatever you want at this point:
 
 Now we have most of it done, but we still haven't made the code that runs when our enchantment has been triggered, that's what the **effect** method is for, it has two parameters given to it that you can use however you want, lets see them:
 
-[event](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/Event.html) - the spigot event that was trigger (if you cast it to the right event you can grab all the info from it you want)
+[event](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/Event.html) - the spigot event that was triggered (if you cast it to the right event you can grab all the info from it you want)
 
 [enchantment](https://boboballoon.github.io/EnhancedEnchantments/apidocs/me/boboballoon/enhancedenchantments/enchantment/ActiveEnchantment.html) - the enchantment on an item that was responsible for the trigger
 
