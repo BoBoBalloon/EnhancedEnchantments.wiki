@@ -20,11 +20,16 @@ Now our IDE is gonna tell us we have some errors, reason being we need to write 
 Now we have a good starting point, but we need to hard code these enchantments in, meaning having those parameters on our constructor is a bad idea, lets fix that!
 
 Let's break it down for each parameters:
-name - the name of the enchantment you want to make
-maxLevel - the maximum level of your enchantment
-tier - the tier of the enchantment
-trigger - the type of event that activates your enchantment
-description - a description of your enchantment
+
+[name](https://docs.oracle.com/javase/8/docs/api/java/lang/String.html) - the name of the enchantment you want to make
+
+[maxLevel](https://docs.oracle.com/javase/7/docs/api/java/lang/Integer.html) - the maximum level of your enchantment
+
+[tier](https://boboballoon.github.io/EnhancedEnchantments/me/boboballoon/enhancedenchantments/enchantment/EnchantmentTier.html) - the tier of the enchantment
+
+[trigger](https://boboballoon.github.io/EnhancedEnchantments/me/boboballoon/enhancedenchantments/enchantment/EnchantmentTrigger.html) - the type of event that activates your enchantment
+
+[description](https://docs.oracle.com/javase/8/docs/api/java/util/List.html) - a description of your enchantment
 
 Now I made my values, but you can really do whatever you want at this point:
 
@@ -42,8 +47,9 @@ Now I made my values, but you can really do whatever you want at this point:
 
 Now we have most of it done, but we still haven't made the code that runs when our enchantment has been triggered, that's what the **effect** method is for, it has two parameters given to it that you can use however you want, lets see them:
 
-event - the spigot event that was trigger (if you cast it to the right event you can grab all the info from it you want)
-enchantment - the enchantment on an item that was responsible for the trigger
+[event](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/Event.html) - the spigot event that was trigger (if you cast it to the right event you can grab all the info from it you want)
+
+[enchantment](https://boboballoon.github.io/EnhancedEnchantments/me/boboballoon/enhancedenchantments/enchantment/ActiveEnchantment.html) - the enchantment on an item that was responsible for the trigger
 
 Now lets see it in action:
 
