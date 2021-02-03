@@ -47,7 +47,7 @@ Now I made my values, but you can really do whatever you want at this point:
 
 Now we have most of it done, but we still haven't made the code that runs when our enchantment has been triggered, that's what the **effect** method is for, it has two parameters given to it that you can use however you want, lets see them:
 
-[event](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/Event.html) - the spigot event that was triggered (if you cast it to the right event you can grab all the info from it you want)
+[event](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/Event.html) - the bukkit/spigot event that was triggered (if you cast it to the right event you can grab all the info from it you want)
 
 [enchantment](https://boboballoon.github.io/EnhancedEnchantments/apidocs/me/boboballoon/enhancedenchantments/enchantment/ActiveEnchantment.html) - the enchantment on an item that was responsible for the trigger
 
