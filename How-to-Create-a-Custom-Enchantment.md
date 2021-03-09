@@ -105,3 +105,5 @@ Now that we have our enchantment all we have to do is register it, do it like so
     }
 
 And boom, we did it!
+
+P.S. Remember, whenever you make a field in your enchantment class, remember to give it the _**transient**_ keyword to ensure it is not serialized along with the rest of the enchantment!
